@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .hero {
+        background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.8)), 
+                    url('{{ url_for("static", filename="images/college-building.jpg") }}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 6rem 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .carousel {
+        position: relative;
+        max-width: 1000px;
+        margin: 2rem auto;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .carousel-inner {
+        display: flex;
+        transition: transform 0.5s ease;
+    }
+
+    .carousel-item {
+        min-width: 100%;
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .carousel-controls {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        padding: 0 1rem;
+    }
+
+    .carousel-btn {
+        background: rgba(255,255,255,0.8);
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: background 0.3s ease;
+    }
+
+    .carousel-btn:hover {
+        background: white;
+    }
+
+    .contact-section {
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin: 3rem auto;
+        max-width: 1000px;
+    }
+
+    .contact-section h2 {
+        color: #1e3c72;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .contact-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    .contact-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .contact-item h3 {
+        color: #2a5298;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+        
+        .carousel-item {
+            height: 300px;
+        }
+    }
+</style>
+
+<div class="hero">
+    <h1>Welcome to RGIT Bangalore</h1>
+    <p>Excellence in Technical Education Since 1991</p>
+</div>
+
+<div class="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item" style="background-image: url('{{ url_for("static", filename="images/college1.png") }}')"></div>
+        <div class="carousel-item" style="background-image: url('{{ url_for("static", filename="images/college2.png") }}')"></div>
+        <div class="carousel-item" style="background-image: url('{{ url_for("static", filename="images/college3.png") }}')"></div>
+    </div>
+    <div class="carousel-controls">
+        <button class="carousel-btn" onclick="prevSlide()">❮</button>
+        <button class="carousel-btn" onclick="nextSlide()">❯</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="contact-section">
+        <h2>Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Address</h3>
+                <p>Rajiv Gandhi Institute of Technology<br>
+                    hebbal College Road<br>
+                   Bangalore, Karnataka - 560001</p>
+            </div>
+            <div class="contact-item">
+                <h3>Phone</h3>
+                <p>+91-6364430879<br>
+                   +91-80-87654321</p>
+            </div>
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>info@rgitbangalore.edu.in<br>
+                   admissions@rgitbangalore.edu.in</p>
+            </div>
+            <div class="contact-item">
+                <h3>Office Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 5:00 PM<br>
+                   Saturday: 9:00 AM - 1:00 PM</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="/chatbot" id="chat">
+    <img src="data:image/jpeg;base64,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"style="width:50px; height:50px; position:fixed; bottom:20px; right:20px; cursor:pointer;" alt="Chat Icon">
+</a>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-item');
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+        if (index >= totalSlides) currentSlide = 0;
+        else if (index < 0) currentSlide = totalSlides - 1;
+        else currentSlide = index;
+        
+        document.querySelector('.carousel-inner').style.transform = 
+            `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(nextSlide, 5000);
+</script>
+{% endblock %}

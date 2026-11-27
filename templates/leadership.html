@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Leadership - {{ super() }}{% endblock %}
+
+{% block content %}
+<style>
+    .leadership-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .leadership-header h1 {
+        color: #1e3c72;
+        margin-bottom: 1rem;
+    }
+
+    .leadership-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .leader-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .leader-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .leader-image {
+        width: 100%;
+        height: 500px;
+        background-size: cover;
+        background-position: center;
+        background-color: #f0f0f0;
+    }
+
+    .leader-info {
+        padding: 2rem;
+    }
+
+    .leader-info h2 {
+        color: #1e3c72;
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+    }
+
+    .leader-info .position {
+        color: #2a5298;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .leader-info .description {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .leadership-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .leader-image {
+            height: 250px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="leadership-header">
+        <h1>Our Leadership</h1>
+        <p>Meet the visionary leaders who guide RGIT Bangalore towards excellence</p>
+    </div>
+
+    <div class="leadership-grid">
+        <div class="leader-card">
+            <div class="leader-image" style="background-image: url('{{ url_for("static", filename="images/founder.jpg") }}')"></div>
+            <div class="leader-info">
+                <h2>Sri. P. Sadashivan</h2>
+                <div class="position">Founder & Chairman</div>
+                <div class="description">
+                    <p>
+                        FOUNDER: Late Sri P. Sadasivan, who was the Founder Chairman of the RGC Group of Institutions, Bangalor
+                    </p>
+                    <p>●	Role: He was the Founder Chairman of the RGC Group of Institutions</p>
+                    <p>●	Trust: He was a founder trustee of the Sir M. Visvesvaraya Education Trust (established in 1983 in Karnataka), which manages the institutions, along with Late Smt. M. Baby.</p>
+                    <p>●	Institutions: The RGC Group of Institutions includes colleges like the Rajiv Gandhi Institute of Technology (RGIT) and Sri Rajiv Gandhi College of Dental Sciences, and offers courses in fields such as engineering, medicine, dentistry, nursing, and more Vision: His vision, as stated in messages attributed to him, was to provide quality education with an international outlook, aiming to evolve efficient professionals for various fields.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="leadership-grid">
+        <div class="leader-card">
+            <div class="leader-image" style="background-image: url('{{ url_for("static", filename="images/principal.jpg") }}')"></div>
+            <div class="leader-info">
+                <h2>Dr. D G Aanand sir</h2>
+                <div class="position">Principal</div>
+            </div>
+        </div>
+        <div class="leader-card">
+            <div class="leader-image" style="background-image: url('{{ url_for("static", filename="images/HOD.png") }}')"></div>
+            <div class="leader-info">
+                <h2>Dr. Shreenivas Rao</h2>
+                <div class="position">HOD</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

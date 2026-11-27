@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Introduction Video - {{ super() }}{% endblock %}
+
+{% block content %}
+<style>
+    .video-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .video-info {
+        text-align: center;
+    }
+
+    .video-info h1 {
+        color: #1e3c72;
+        margin-bottom: 1rem;
+    }
+
+    .video-info p {
+        color: #666;
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .video-container {
+            margin: 1rem;
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="video-container">
+    <div class="video-info">
+        <h1>Welcome to RGIT Bangalore</h1>
+        <p>Discover our world-class infrastructure, experienced faculty, and vibrant campus life through this introductory video.</p>
+    </div>
+    
+    <div class="video-wrapper">
+        <video autoplay muted>
+            <source src="http://127.0.0.1:5000/static/video/intro-video.mp4">
+        </video>
+    </div>
+    
+    <div class="video-info">
+        <p>Rajiv Gandhi Institute of Technology, Bangalore is committed to providing quality technical education and fostering innovation among students. Our institute has been a pioneer in engineering education since its establishment.</p>
+    </div>
+</div>
+{% endblock %}

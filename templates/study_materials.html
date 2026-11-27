@@ -1,0 +1,169 @@
+{% extends "base3.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="header-row">
+        <h2>Study Materials</h2>
+    </div>
+
+    <!-- Filter Form -->
+    <div class="filter-section">
+        <form method="GET" action="/study_materials" class="filter-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="branch">Branch</label>
+                    <select id="branch" name="branch">
+                        <option value="">All Branches</option>
+                        <option value="CSE" {% if request.args.get('branch') == 'CSE' %}selected{% endif %}>CSE</option>
+                        <option value="ECE" {% if request.args.get('branch') == 'ECE' %}selected{% endif %}>ECE</option>
+                        <option value="ME" {% if request.args.get('branch') == 'ME' %}selected{% endif %}>ME</option>
+                        <option value="CV" {% if request.args.get('branch') == 'CV' %}selected{% endif %}>CV</option>
+                        <option value="EE" {% if request.args.get('branch') == 'EE' %}selected{% endif %}>EE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="semester">Semester</label>
+                    <select id="semester" name="semester">
+                        <option value="">All Semesters</option>
+                        {% for i in range(1, 9) %}
+                        <option value="{{ i }}" {% if request.args.get('semester') == i|string %}selected{% endif %}>Semester {{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" value="{{ request.args.get('subject', '') }}" placeholder="Enter subject">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Filter</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Materials List -->
+    <div class="materials-list">
+        {% if materials %}
+            {% for material in materials %}
+            <div class="material-card">
+                <div class="material-info">
+                    <h3>{{ material.title }}</h3>
+                    <p class="material-description">{{ material.description }}</p>
+                    <div class="material-meta">
+                        <span class="badge badge-{{ material.material_type }}">{{ material.material_type.upper() }}</span>
+                        <span>Subject: {{ material.subject }}</span>
+                        <span>Branch: {{ material.branch }}</span>
+                        <span>Semester: {{ material.semester }}</span>
+                        <span>Uploaded: {{ material.uploaded_at[:16] }}</span>
+                        <span>Size: {{ (material.file_size / 1024 / 1024)|round(2) }} MB</span>
+                    </div>
+                </div>
+                <div class="material-actions">
+                    <a href="{{ url_for('static', filename='uploads/study_materials/' + material.file_name) }}" 
+                       class="btn btn-download" download>
+                        Download
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-materials">
+                <p>No study materials found.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filter-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-form .form-row {
+    margin-bottom: 0;
+}
+
+.material-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.material-info h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.material-description {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.material-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.9em;
+    color: #777;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.badge-pdf { background: #ffebee; color: #c62828; }
+.badge-video { background: #e3f2fd; color: #1565c0; }
+.badge-audio { background: #e8f5e8; color: #2e7d32; }
+
+.material-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-download {
+    background: #28a745;
+    color: white;
+}
+
+.btn-download:hover {
+    background: #218838;
+}
+
+.no-materials {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .material-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .material-actions {
+        margin-top: 15px;
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+</style>
+{% endblock %}

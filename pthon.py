@@ -1,0 +1,10 @@
+name="digitmg"
+print(name[0])
+print(name[1]) 
+print(name[-3])
+print(name[1:4])
+print(name[0:5])
+print(name[-3:-1])
+name="rachana"
+print(name[0])
+print(name[1])

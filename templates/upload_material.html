@@ -1,0 +1,108 @@
+{% extends "base2.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Upload Study Material</h2>
+    <form method="POST" enctype="multipart/form-data" class="student-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title">Material Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="material_type">Material Type</label>
+                <select id="material_type" name="material_type" required onchange="toggleFileInput()">
+                    <option value="">Select Type</option>
+                    <option value="pdf">PDF</option>
+                    <option value="video">Video</option>
+                    <option value="audio">Audio</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" style="width: 100%;" placeholder="Brief description of the material"></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <select id="branch" name="branch" required>
+                    <option value="">Select Branch</option>
+                    <option value="CSE">Computer Science</option>
+                    <option value="ECE">Electronics</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="CV">Civil</option>
+                    <option value="EE">Electrical</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester" name="semester" required>
+                    <option value="">Select Semester</option>
+                    {% for i in range(1, 9) %}
+                    <option value="{{ i }}">Semester {{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="file" id="file_label">Select File</label>
+                <input type="file" id="file" name="file" accept="" required>
+                <small id="file_help" class="form-help">Please select a file</small>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Upload Material</button>
+    </form>
+</div>
+
+<script>
+function toggleFileInput() {
+    const materialType = document.getElementById('material_type').value;
+    const fileInput = document.getElementById('file');
+    const fileLabel = document.getElementById('file_label');
+    const fileHelp = document.getElementById('file_help');
+    
+    switch(materialType) {
+        case 'pdf':
+            fileInput.accept = '.pdf';
+            fileLabel.textContent = 'Select PDF File';
+            fileHelp.textContent = 'Accepted: PDF files (max 10MB)';
+            break;
+        case 'video':
+            fileInput.accept = 'video/*,.mp4,.avi,.mov,.mkv';
+            fileLabel.textContent = 'Select Video File';
+            fileHelp.textContent = 'Accepted: MP4, AVI, MOV, MKV (max 100MB)';
+            break;
+        case 'audio':
+            fileInput.accept = 'audio/*,.mp3,.wav,.ogg,.m4a';
+            fileLabel.textContent = 'Select Audio File';
+            fileHelp.textContent = 'Accepted: MP3, WAV, OGG, M4A (max 50MB)';
+            break;
+        default:
+            fileInput.accept = '';
+            fileLabel.textContent = 'Select File';
+            fileHelp.textContent = 'Please select a file type first';
+    }
+}
+</script>
+
+<style>
+.form-help {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 0.875em;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base2.html" %}
+
+{% block content %}
+{% if not attendance %}
+<form method="POST" class="attendance-form">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="">Select Subject</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Programming">Programming</option>
+                <option value="Database">Database Management</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="branch">Branch</label>
+            <select id="branch" name="branch" required>
+                <option value="">Select Branch</option>
+                <option value="CSE">Computer Science</option>
+                <option value="ECE">Electronics</option>
+                <option value="ME">Mechanical</option>
+                <option value="CV">Civil</option>
+                <option value="EE">Electrical</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester" required>
+                <option value="">Select Semester</option>
+                {% for i in range(1, 9) %}
+                <option value="{{ i }}">Semester {{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Start Attendance</button>
+</form>
+{% else %}
+<div class="attendance-result">
+    <h3>Attendance Result for {{ subject }} ({{ date }})</h3>
+    <p>Branch: {{ branch }}, Semester: {{ semester }}</p>
+    
+    <div class="table-responsive">
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>USN</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in attendance %}
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.usn }}</td>
+                    <td class="status-{{ record.status.lower() }}">{{ record.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('recognition') }}" class="btn btn-primary">Take Another Attendance</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
