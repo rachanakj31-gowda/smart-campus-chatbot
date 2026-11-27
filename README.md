@@ -1,6 +1,6 @@
-# CollegeBot - Rajiv Gandhi Institute of Technology
+# Smart Campus Chatbot - Rajiv Gandhi Institute of Technology
 
-An intelligent college assistant and smart facial recognition attendance management system built with Flask, OpenCV, MTCNN, and FaceNet.
+An intelligent campus chatbot and smart facial recognition attendance management system built with Flask, OpenCV, MTCNN, and FaceNet.
 
 ---
 
@@ -48,8 +48,8 @@ An intelligent college assistant and smart facial recognition attendance managem
 
 Clone the repository:
 ```bash
-git clone https://github.com/rachanakj31-gowda/collegebot-rajivgandi.git
-cd collegebot-rajivgandi
+git clone https://github.com/rachanakj31-gowda/smart-campus-chatbot.git
+cd smart-campus-chatbot
 ```
 
 Install the required dependencies:
